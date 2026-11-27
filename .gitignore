@@ -1,8 +1,38 @@
+
+# Python environments
 venv/
+venv311/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Temporary files
 temp_upload/
-data/finetuned_vit/
-data/indices/
+*.log
+
+# Datasets and patient data
 dataset/
+data/
+
+# Model checkpoints and indexes
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.keras
+*.onnx
+
+# Cache folders
+.cache/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
