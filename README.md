@@ -1,44 +1,140 @@
-# 🩺 Rheumatoid Arthritis RAG Assistant
+# 🩺 Rheumatoid Arthritis AI Assistant
 
-A multilingual, retrieval-augmented chatbot that helps walk a patient through an
-ACR/EULAR-style classification suggestion for rheumatoid arthritis (RA) — combining
-X-ray similarity retrieval, a fine-tuned image classifier, and grounded LLM answers
-sourced from a medical knowledge base.
+**An AI-powered multilingual chatbot for Rheumatoid Arthritis analysis using Deep Learning, Retrieval-Augmented Generation (RAG), and Explainable AI.**
 
-**This is a classification suggestion tool for a capstone project, not a diagnostic
-device.** It is not a substitute for a rheumatologist.
+## 📌 About the Project
 
-## Features
+The Rheumatoid Arthritis AI Assistant is an intelligent decision-support application designed to assist in understanding RA through hand X-ray analysis, symptom assessment, similar-case retrieval, and medical question answering.
 
-- 💬 **Chat-first interface** (Streamlit) with a guided, plain-language symptom
-  intake — no sidebar forms, no medical jargon assumed. Tap-to-answer quick-reply
-  buttons are offered alongside free text, for accessibility.
-- 🌐 **Multilingual**: English, Hindi, and Telugu, including full UI localization
-  (not just the chat answers).
-- 🩻 **X-ray similarity retrieval**: upload a hand/wrist X-ray, retrieve similar
-  cases from the RAM-H1200 dataset via a ViT embedding + FAISS index.
-- 🧠 **Optional fine-tuned ViT classifier** with Grad-CAM visualization, once
-  `scripts/finetune_vit.py` has been run.
-- 📊 **ACR/EULAR scoring**: a rules-based implementation of the 2010 ACR/EULAR
-  classification criteria, with explicit handling of "unknown/not tested" answers
-  (never silently coded as a false negative).
-- 📚 **Hybrid RAG**: FAISS (dense) + BM25 (sparse) retrieval over a medical
-  guideline knowledge base, fused and passed to Gemini for grounded answer
-  generation with source citations.
+It combines computer vision, hybrid information retrieval, and Generative AI to provide interactive responses in English, Hindi, and Telugu.
 
-## Tech stack
+## ✨ Key Features
 
-Streamlit · Gemini API (`google-genai`) · FAISS · rank-bm25 · sentence-transformers
-· HuggingFace Transformers (ViT) · PyTorch · pytorch-grad-cam
+- **X-ray Analysis:** Processes hand X-ray images and retrieves similar cases.
+- **ViT Classification:** Experimental RA classification using Vision Transformers.
+- **Explainable AI:** Grad-CAM visualizations for model predictions.
+- **ACR/EULAR Assessment:** Guided symptom collection and rule-based scoring.
+- **Hybrid RAG:** Combines FAISS and BM25 retrieval with Reciprocal Rank Fusion.
+- **Gemini Integration:** Generates context-grounded conversational responses.
+- **Multilingual Support:** English, Hindi, and Telugu.
+- **Interactive Interface:** Chat-based application built using Streamlit.
 
-## Setup
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+ A[User] --> B[Streamlit Interface]
+ B --> C[X-ray Analysis]
+ B --> D[Symptom Assessment]
+ B --> E[Medical Questions]
+ C --> F[ViT and FAISS Retrieval]
+ D --> G[ACR/EULAR Scoring]
+ E --> H[Hybrid RAG: FAISS + BM25]
+ F --> I[Results and Explanations]
+ G --> J[Gemini]
+ H --> J
+ I --> K[User Response]
+ J --> K
+```
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| Frontend | Streamlit |
+| Deep Learning | PyTorch, Transformers |
+| Computer Vision | PIL, OpenCV |
+| Classification | Vision Transformer |
+| Explainability | Grad-CAM |
+| Vector Search | FAISS |
+| Retrieval | BM25, RRF |
+| Generative AI | Gemini API |
+| Embeddings | Sentence Transformers |
+
+## 📊 Dataset
+
+**RAM-H1200-v1**
+
+[Hugging Face Dataset](https://huggingface.co/datasets/TokyoTechMagicYang/RAM-H1200-v1)
+
+Used for research involving hand X-ray analysis, joint localization, bone erosion, and joint space narrowing.
+
+The dataset is not included in this repository and must be downloaded separately.
+
+## ⚙️ Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/iruventyuma/ra-chatbot.git
+cd ra-chatbot
+```
+
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # macOS/Linux
+.\venv\Scripts\activate
+```
 
+**3. Install dependencies**
+
+```bash
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and add your Gemini API key:
+**4. Configure Gemini API**
+
+Create a `.env` file:
+
+```env
+GEMINI_API_KEY=your_api_key
+```
+
+**5. Build retrieval indices**
+
+```bash
+python scripts/build_indices.py
+```
+
+**6. Run the application**
+
+```bash
+streamlit run app.py
+```
+
+## 🧪 Evaluation
+
+The project includes evaluation scripts for:
+
+- Accuracy, Precision, Recall, F1-score and ROC-AUC.
+- Classification baseline comparison.
+- Patient-level split verification.
+- Retrieval grounding.
+- Multilingual consistency.
+
+## 🔮 Future Enhancements
+
+- BE and JSN model integration.
+- Improved medical knowledge retrieval.
+- Expanded dataset validation.
+- Enhanced explainability.
+- Comprehensive clinical evaluation.
+
+## ⚠️ Disclaimer
+
+This project is developed for academic research and educational purposes. It is an experimental AI-assisted decision-support system and must not be used as a substitute for professional medical diagnosis or treatment.
+
+## 👩‍💻 Author
+
+**Uma Iruventy**
+
+B.Tech – Computer Science and Engineering (AI & ML)  
+Vardhaman College of Engineering
+
+[GitHub Profile](https://github.com/iruventyuma)
+
+---
+
+⭐ If you find this project interesting, consider starring the repository!
