@@ -126,12 +126,7 @@ The project includes evaluation scripts for:
 
 This project is developed for academic research and educational purposes. It is an experimental AI-assisted decision-support system and must not be used as a substitute for professional medical diagnosis or treatment.
 
-## 👩‍💻 Author
 
-**Uma Iruventy**
-
-B.Tech – Computer Science and Engineering (AI & ML)  
-Vardhaman College of Engineering
 
 [GitHub Profile](https://github.com/iruventyuma)
 
